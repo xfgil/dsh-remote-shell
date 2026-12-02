@@ -1,0 +1,14 @@
+# 只插入工具行。不动 subprocess / fs 这两个单槽位服务 —— 本机那套原封不动。
+- insert:
+    - id: remote-shell
+      name: dsh-remote-shell
+      config:
+        # host 白名单：只有这里列出的别名才允许被调用。
+        # 名字对应 ~/.ssh/config 里的 Host 别名，认证和端口都由 ssh 自己解析。
+        hosts:
+          mix2s:
+            kind: posix
+          dsh:
+            kind: windows
+        defaultTimeoutMs: 60000
+        maxTimeoutMs: 300000
