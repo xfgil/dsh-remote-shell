@@ -1,0 +1,45 @@
+{
+  "name": "dsh-remote-shell",
+  "version": "0.1.0",
+  "description": "给 agent 加三个远程工具：在允许的 SSH 主机上跑命令、读文件、写文件。走系统 ssh.exe，继承 ~/.ssh/config 的别名与密钥，不替换本机文件/终端服务。Remote exec/read/write tools over the system ssh client for DeepSeek Harness.",
+  "keywords": [
+    "dsh",
+    "deepseek-harness",
+    "harness",
+    "plugin",
+    "ssh",
+    "remote",
+    "shell"
+  ],
+  "type": "module",
+  "main": "lib/index.js",
+  "exports": {
+    ".": {
+      "default": "./lib/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib",
+    "cordis.patch.yml",
+    "README.md"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/xfgil/dsh-remote-shell.git"
+  },
+  "homepage": "https://github.com/xfgil/dsh-remote-shell#readme",
+  "bugs": {
+    "url": "https://github.com/xfgil/dsh-remote-shell/issues"
+  },
+  "author": "xfgil",
+  "engines": {
+    "node": ">=22"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}
